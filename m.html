@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya Sayang ❤️</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Overlay Awal */
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(214, 51, 132, 0.15);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 15px; }
+        
+        #gombalanText {
+            color: #ff4d6d;
+            font-style: italic;
+            font-size: 1.1rem;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: opacity 0.5s;
+        }
+
+        .btn-container {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-around;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        #btnYa { background-color: #ff4d6d; color: white; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); }
+        #btnGak { background-color: #adb5bd; color: white; position: absolute; right: 20px; }
+
+        /* Hasil Akhir */
+        .final-text {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: #ff4d6d;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+            margin: 20px 0;
+            line-height: 1.2;
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="lagu" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/02/18/audio_d0c6ff1bab.mp3?filename=romantic-piano-9633.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="overlay">
+        <h2 style="color: #d63384; font-size: 1.2rem;">ade putri cantik mas punya sesuatu geh.</h2>
+        <button id="btnYa" onclick="startApp()">Klik untuk Baca ❤️</button>
+    </div>
+
+    <div class="container" id="mainBox">
+        <div id="content">
+            <h1 id="judulUtama">Maafin aku ya sayang? 🥺</h1>
+            <div id="gombalanText">Loading pesan cinta...</div>
+            
+            <div class="btn-container">
+                <button id="btnYa" onclick="dimaafkan()">Mau</button>
+                <button id="btnGak" onmouseover="lari()" onclick="lari()">Gak Mau!</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const kataKata = [
+            "Aku tau aku salah, maafin aku ya sayang... 🥺",
+            "Dunia aku kerasa sepi banget pas kamu marah... ☁️",
+            "Jangan kelamaan marahnya, nanti rinduku makin numpuk... ❤️",
+            "Maaf ya kalau aku sering bikin kamu kesel... 🙏",
+            "Kamu itu segalanya buat aku, jangan pergi ya? 🥺",
+            "Aku emang gak sempurna, tapi cintaku ke kamu tulus banget... ✨",
+            "Senyum kamu itu kebahagiaan aku, maaf udah bikin senyum itu hilang... 😊",
+            "Boleh gak marahnya ganti jadi peluk aja? 🤗",
+            "I promise to be better for you, everyday... 💍"
+        ];
+
+        let index = 0;
+        const lagu = document.getElementById('lagu');
+
+        function startApp() {
+            document.getElementById('overlay').style.display = 'none';
+            lagu.play().catch(e => console.log("Musik butuh interaksi user"));
+            tampilkanGombalan();
+        }
+
+        function tampilkanGombalan() {
+            const textDiv = document.getElementById('gombalanText');
+            setInterval(() => {
+                textDiv.style.opacity = 0;
+                setTimeout(() => {
+                    textDiv.innerText = kataKata[index];
+                    textDiv.style.opacity = 1;
+                    index = (index + 1) % kataKata.length;
+                }, 500);
+            }, 3500);
+            textDiv.innerText = kataKata[0];
+        }
+
+        function lari() {
+            const btn = document.getElementById('btnGak');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function dimaafkan() {
+            document.getElementById('mainBox').innerHTML = `
+                <h2 style="color: #d63384;">YEEAYY! TERIMA KASIH ADE❤️</h2>
+                <p>Aku janji bakal jaga perasaan kamu terus.</p>
+                <div class="final-text">I LOVE YOU</div>
+                <p style="font-size: 1.2rem; color: #ff4d6d;">Sangat Sangat Sayang Putri 😘</p>
+            `;
+            setInterval(hujanHati, 150);
+        }
+
+        function hujanHati() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-10%';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
